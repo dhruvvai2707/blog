@@ -1,0 +1,25 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryList from "../layouts/EntryList.astro";
+
+const modules = import.meta.glob("./articles/*.md", { eager: true });
+const posts = Object.values(modules).sort(
+  (a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
+);
+---
+
+<Base>
+  <div class="wrap">
+    <section class="hero">
+      <p class="eyebrow mono">Essays &amp; Case Notes · Sydney</p>
+      <h1>Reading the law a little more closely — and writing about <em>everything around it</em>.</h1>
+      <p class="lede">
+        Case notes, half-formed arguments, and the occasional detour into books and
+        ordinary life. Written while reading law at the University of Sydney.
+      </p>
+    </section>
+
+    <p class="section-rule mono">Latest</p>
+    <EntryList posts={posts} />
+  </div>
+</Base>

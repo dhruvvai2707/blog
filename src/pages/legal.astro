@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryList from "../layouts/EntryList.astro";
+
+const modules = import.meta.glob("./articles/*.md", { eager: true });
+const posts = Object.values(modules)
+  .filter((p) => (p.frontmatter.category ?? "legal") === "legal")
+  .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+---
+
+<Base title="Legal" description="Case notes and arguments on Australian law.">
+  <div class="wrap">
+    <section class="masthead" data-cat="legal">
+      <p class="eyebrow mono">The Legal stream</p>
+      <h1>Legal</h1>
+      <p>Case notes, doctrine worked out in the open, and arguments I'm still testing — mostly Australian law, written as I learn it.</p>
+    </section>
+    <EntryList posts={posts} />
+  </div>
+</Base>

@@ -1,0 +1,34 @@
+---
+// Renders a list of article entries. Expects: posts = [{ url, frontmatter }, ...]
+const { posts } = Astro.props;
+
+const shortDate = (d) =>
+  new Date(d)
+    .toLocaleDateString("en-AU", { day: "2-digit", month: "short", year: "numeric" })
+    .toUpperCase();
+const label = (c) => (c === "personal" ? "Personal" : "Legal");
+---
+
+{posts.length === 0 ? (
+  <p class="empty">No pieces here yet. Add a Markdown file to <code>src/pages/articles/</code> and it shows up.</p>
+) : (
+  <ul class="entries">
+    {posts.map((post) => {
+      const cat = post.frontmatter.category ?? "legal";
+      return (
+        <li class="entry" data-cat={cat}>
+          <a class="entry-link" href={post.url}>
+            <span class="eyebrow mono">
+              <span class="tick" aria-hidden="true"></span>
+              <span class="cat">{label(cat)}</span>
+              <span aria-hidden="true">·</span>
+              <span>{shortDate(post.frontmatter.date)}</span>
+            </span>
+            <h2>{post.frontmatter.title}</h2>
+            {post.frontmatter.description && <p class="dek">{post.frontmatter.description}</p>}
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+)}

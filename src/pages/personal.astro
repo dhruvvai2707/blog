@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import EntryList from "../layouts/EntryList.astro";
+
+const modules = import.meta.glob("./articles/*.md", { eager: true });
+const posts = Object.values(modules)
+  .filter((p) => p.frontmatter.category === "personal")
+  .sort((a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date));
+---
+
+<Base title="Personal" description="Books, life, and detours away from the law.">
+  <div class="wrap">
+    <section class="masthead" data-cat="personal">
+      <p class="eyebrow mono">The Personal stream</p>
+      <h1>Personal</h1>
+      <p>Books I'm reading, things I'm thinking about, and the ordinary life that happens around a law degree.</p>
+    </section>
+    <EntryList posts={posts} />
+  </div>
+</Base>
